@@ -1,16 +1,18 @@
-import { IsEmail, IsNotEmpty, IsString, MaxLength, MinLength } from 'class-validator';
+import { IsEmail, IsString, MinLength, IsOptional, IsIn } from 'class-validator';
 
 export class RegisterDto {
   @IsEmail()
-  email!: string;
+  email: string;
 
   @IsString()
-  @IsNotEmpty()
-  @MaxLength(100)
-  name!: string;
+  @MinLength(2)
+  name: string;
 
   @IsString()
   @MinLength(8)
-  @MaxLength(72)
-  password!: string;
+  password: string;
+
+  @IsOptional()
+  @IsIn(['PATRON', 'LIBRARIAN'])
+  role?: 'PATRON' | 'LIBRARIAN';
 }
