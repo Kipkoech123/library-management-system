@@ -7,6 +7,7 @@ const API = import.meta.env.VITE_API_URL;
 export default function BookDetail() {
   const { id } = useParams();
   const { addBook, books } = useReadingList();
+  const [book, setBook] = useState(null);
   const inList = book ? books.some((b) => b.id === book.id) : false;
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState(null);

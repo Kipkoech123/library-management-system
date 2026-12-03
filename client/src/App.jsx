@@ -8,6 +8,8 @@ import LoginPage from './pages/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import SpaceBookingPage from './pages/SpaceBookingPage.jsx';
 import ReadingListPage from './pages/ReadingListPage.jsx';
+import AdminBorrowRequestsPage from './pages/AdminBorrowRequestsPage.jsx';
+import AdminBookingsPage from './pages/AdminBookingsPage.jsx';
 
 export default function App() {
   return (
@@ -26,6 +28,22 @@ export default function App() {
               element={
                 <ProtectedRoute>
                   <SpaceBookingPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/borrow-requests"
+              element={
+                <ProtectedRoute role="LIBRARIAN">
+                  <AdminBorrowRequestsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/bookings"
+              element={
+                <ProtectedRoute role="LIBRARIAN">
+                  <AdminBookingsPage />
                 </ProtectedRoute>
               }
             />

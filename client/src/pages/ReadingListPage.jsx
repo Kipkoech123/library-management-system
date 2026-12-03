@@ -1,8 +1,28 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useReadingList } from '../context/ReadingListContext.jsx';
+import { apiFetch } from '../api.js';
 
 export default function ReadingListPage() {
   const { books, removeBook, clearList } = useReadingList();
+  const [messages, setMessages] = useState({}); // one message per book id
+
+  async function requestBorrow(book) {
+    const show = (text) => setMessages((m) => ({ ...m, [book.id]: text }));
+    if (!localStorage.getItem('token')) {
+      show('Please log in first.');
+      return;
+    }
+    try {
+      await apiFetch('/borrow-requests', {
+        method: 'POST',
+        body: JSON.stringify({ bookId: book.id }),
+      });
+      show('Request sent!');
+    } catch (err) {
+      show(err.message);
+    }
+  }
 
   if (books.length === 0) {
     return (
@@ -35,13 +55,24 @@ export default function ReadingListPage() {
             <div>
               <p className="font-medium text-gray-900">{b.title}</p>
               <p className="text-sm text-gray-600">{b.author}</p>
+              {messages[b.id] && (
+                <p className="text-sm text-blue-700">{messages[b.id]}</p>
+              )}
             </div>
-            <button
-              onClick={() => removeBook(b)}
-              className="text-sm text-red-600 hover:underline"
-            >
-              Remove
-            </button>
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => requestBorrow(b)}
+                className="rounded-lg bg-blue-600 px-3 py-1.5 text-sm text-white hover:bg-blue-700"
+              >
+                Request to borrow
+              </button>
+              <button
+                onClick={() => removeBook(b)}
+                className="text-sm text-red-600 hover:underline"
+              >
+                Remove
+              </button>
+            </div>
           </li>
         ))}
       </ul>

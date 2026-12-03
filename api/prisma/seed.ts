@@ -4,6 +4,9 @@ import * as bcrypt from 'bcrypt';
 const prisma = new PrismaClient();
 
 async function main() {
+  await prisma.booking.deleteMany();
+  await prisma.borrowRequest.deleteMany();
+  await prisma.space.deleteMany();
   await prisma.review.deleteMany();
   await prisma.book.deleteMany();
   await prisma.genre.deleteMany();
@@ -38,6 +41,15 @@ async function main() {
     ],
   });
 
+  // These ids must match the dropdown in client/src/pages/SpaceBookingPage.jsx
+  await prisma.space.createMany({
+    data: [
+      { id: 'quiet-room', name: 'Quiet room' },
+      { id: 'group-room', name: 'Group study room' },
+      { id: 'computer-lab', name: 'Computer lab' },
+    ],
+  });
+
   // Test accounts (passwords are scrambled with bcrypt before saving)
   await prisma.user.create({
     data: {
@@ -56,7 +68,7 @@ async function main() {
     },
   });
 
-  console.log('Seeded 4 genres, 16 books and 2 users');
+  console.log('Seeded 4 genres, 16 books, 3 spaces and 2 users');
 }
 
 main()

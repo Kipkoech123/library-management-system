@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useReadingList } from '../context/ReadingListContext.jsx';
+import { getRole } from '../api.js';
 
 export default function Navbar() {
   const { count } = useReadingList();
@@ -20,6 +21,12 @@ export default function Navbar() {
         <nav className="flex items-center gap-4 text-sm">
           <Link to="/" className="text-gray-700 hover:text-blue-600">Catalog</Link>
           <Link to="/book-space" className="text-gray-700 hover:text-blue-600">Book a space</Link>
+          {getRole() === 'LIBRARIAN' && (
+            <>
+              <Link to="/admin/borrow-requests" className="text-gray-700 hover:text-blue-600">Requests</Link>
+              <Link to="/admin/bookings" className="text-gray-700 hover:text-blue-600">Bookings</Link>
+            </>
+          )}
           <Link
             to="/reading-list"
             className="rounded-lg bg-blue-50 px-3 py-1.5 text-blue-700 hover:bg-blue-100"
