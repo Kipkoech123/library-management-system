@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useReadingList } from '../context/ReadingListContext.jsx';
 
 const API = import.meta.env.VITE_API_URL;
 
 export default function BookDetail() {
   const { id } = useParams();
-  const [book, setBook] = useState(null);
+  const { addBook, books } = useReadingList();
+  const inList = book ? books.some((b) => b.id === book.id) : false;
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState(null);
 
@@ -77,6 +79,13 @@ export default function BookDetail() {
           <dd className="text-gray-900">{book.totalCopies}</dd>
         </div>
       </dl>
+      <button
+        onClick={() => addBook(book)}
+        disabled={inList}
+        className="w-full rounded-lg bg-blue-600 px-3 py-2 font-medium text-white hover:bg-blue-700 disabled:opacity-60"
+      >
+        {inList ? 'Already in reading list' : 'Add to reading list'}
+      </button>
     </article>
   );
 }
