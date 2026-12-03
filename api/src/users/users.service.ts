@@ -8,7 +8,7 @@ export class UsersService {
   async findById(id: number) {
     const user = await this.prisma.user.findUnique({ where: { id } });
     if (!user) throw new NotFoundException('User not found');
-    const { passwordHash: _, ...safe } = user;
+    const { password: _, ...safe } = user;
     return safe;
   }
 }
