@@ -47,6 +47,7 @@ export function ReadingListProvider({ children }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useReadingList() {
   const ctx = useContext(ReadingListContext);
   if (!ctx) throw new Error('useReadingList must be used within ReadingListProvider');

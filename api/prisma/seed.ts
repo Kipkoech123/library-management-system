@@ -55,7 +55,7 @@ async function main() {
     data: {
       email: 'librarian@library.com',
       name: 'Test Librarian',
-      password: await bcrypt.hash('Librarian123!', 10),
+      password: await bcrypt.hash(process.env.SEED_LIBRARIAN_PASSWORD ?? 'Librarian123!', 10),
       role: Role.LIBRARIAN,
     },
   });
@@ -63,7 +63,7 @@ async function main() {
     data: {
       email: 'patron@library.com',
       name: 'Test Patron',
-      password: await bcrypt.hash('Patron123!', 10),
+      password: await bcrypt.hash(process.env.SEED_PATRON_PASSWORD ?? 'Patron123!', 10),
       role: Role.PATRON,
     },
   });

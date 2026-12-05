@@ -15,9 +15,6 @@ export default function BookGrid({ genreId, search, sort = 'title' }) {
     if (search) params.set('search', search);
     params.set('limit', '50');
 
-    setStatus('loading');
-    setError(null);
-
     fetch(`${API}/books?${params.toString()}`, { signal: controller.signal })
       .then((res) => {
         if (!res.ok) throw new Error(`Request failed: ${res.status}`);
