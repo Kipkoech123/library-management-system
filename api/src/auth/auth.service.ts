@@ -32,7 +32,7 @@ export class AuthService {
         email: dto.email,
         name: dto.name,
         password: hashedPassword,
-        role: dto.role ?? 'PATRON',
+        role: 'PATRON', // librarians are never self-registered
       },
     });
 

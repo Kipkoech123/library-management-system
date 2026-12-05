@@ -29,6 +29,11 @@ export class BorrowRequestsController {
     return this.service.create(req.user.userId, dto);
   }
 
+  @Get('borrow-requests/mine')
+  findMine(@Req() req: AuthedRequest) {
+    return this.service.findMine(req.user.userId);
+  }
+
   @Get('admin/borrow-requests')
   @Roles(Role.LIBRARIAN)
   findAll() {

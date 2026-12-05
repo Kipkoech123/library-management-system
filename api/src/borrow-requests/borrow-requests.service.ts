@@ -58,6 +58,14 @@ export class BorrowRequestsService {
     });
   }
 
+  findMine(userId: number) {
+    return this.prisma.borrowRequest.findMany({
+      where: { userId },
+      include: DETAILS,
+      orderBy: { requestedAt: 'desc' },
+    });
+  }
+
   findAll() {
     return this.prisma.borrowRequest.findMany({
       include: DETAILS,

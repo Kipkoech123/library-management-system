@@ -19,12 +19,16 @@ export async function apiFetch(path, options = {}) {
   return body;
 }
 
-// Reads the role from the login token (only used to show or hide pages).
-export function getRole() {
+// Reads the login token (only used to show or hide things on screen).
+export function getUser() {
   try {
     const part = localStorage.getItem('token').split('.')[1];
-    return JSON.parse(atob(part.replace(/-/g, '+').replace(/_/g, '/'))).role;
+    return JSON.parse(atob(part.replace(/-/g, '+').replace(/_/g, '/')));
   } catch {
     return null;
   }
+}
+
+export function getRole() {
+  return getUser()?.role ?? null;
 }

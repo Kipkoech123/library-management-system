@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import Reviews from '../components/Reviews.jsx';
 import { useReadingList } from '../context/ReadingListContext.jsx';
 
 const API = import.meta.env.VITE_API_URL;
@@ -13,9 +14,6 @@ export default function BookDetail() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    setStatus('loading');
-    setError(null);
-
     fetch(`${API}/books/${id}`)
       .then((res) => {
         if (!res.ok) {
@@ -87,6 +85,7 @@ export default function BookDetail() {
       >
         {inList ? 'Already in reading list' : 'Add to reading list'}
       </button>
+      <Reviews bookId={book.id} />
     </article>
   );
 }

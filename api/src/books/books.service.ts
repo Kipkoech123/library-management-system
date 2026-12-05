@@ -102,7 +102,7 @@ export class BooksService {
       }
       if (error.code === 'P2003') {
         throw new BadRequestException(
-          'That genre does not exist, or this book has reviews',
+          'That genre does not exist, or this book has reviews or borrow requests',
         );
       }
     }

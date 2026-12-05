@@ -14,15 +14,19 @@ export default function Navbar() {
 
   return (
     <header className="bg-white shadow-sm">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 justify-between px-4 py-3">
         <Link to="/" className="text-xl font-bold text-gray-900">
           Library
         </Link>
-        <nav className="flex items-center gap-4 text-sm">
+        <nav className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
           <Link to="/" className="text-gray-700 hover:text-blue-600">Catalog</Link>
           <Link to="/book-space" className="text-gray-700 hover:text-blue-600">Book a space</Link>
+          {token && (
+            <Link to="/my-requests" className="text-gray-700 hover:text-blue-600">My requests</Link>
+          )}
           {getRole() === 'LIBRARIAN' && (
             <>
+              <Link to="/admin/books" className="text-gray-700 hover:text-blue-600">Books</Link>
               <Link to="/admin/borrow-requests" className="text-gray-700 hover:text-blue-600">Requests</Link>
               <Link to="/admin/bookings" className="text-gray-700 hover:text-blue-600">Bookings</Link>
             </>

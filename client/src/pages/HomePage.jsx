@@ -49,7 +49,7 @@ export default function HomePage() {
         </select>
       </div>
 
-      <BookGrid genreId={genreId} search={search} sort={sort} />
+      <BookGrid key={`${genreId}|${search}`} genreId={genreId} search={search} sort={sort} />
     </div>
   );
 }

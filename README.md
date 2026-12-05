@@ -1,6 +1,56 @@
 # Library Management System
 
-A library catalog built with NestJS, Prisma and PostgreSQL.
+A web app where readers find books, request loans, review them and reserve study spaces, and librarians manage it all.
+
+## SDG 4: Quality Education
+Learning needs books and a quiet place to study. The app makes both easier to find and share fairly: a searchable catalog, tracked loans, and study space bookings that cannot double-book.
+
+## Features
+- Catalog with search and genre filter
+- Register and log in (patron and librarian roles)
+- Reading list and borrow requests
+- "My requests" page with status, due date and fine
+- Study space booking with conflict checks
+- Librarian pages: books, borrow requests, space bookings
+- Overdue fines (KES 10 per day)
+- **Advanced feature:** book reviews and star ratings
+
+## Tech Stack
+NestJS (TypeScript), Prisma, PostgreSQL, React, Vite, Tailwind CSS, Jest
+
+## Live URLs
+- Frontend: _add after deployment_
+- Backend: _add after deployment_
+
+## Setup
+You need Node 24.9 or newer (the tests require it) and a PostgreSQL database.
+
+```bash
+# backend
+cd api
+npm install
+cp .env.example .env      # then fill in your values
+npx prisma generate
+npx prisma migrate deploy
+npx prisma db seed        # WARNING: deletes all data, then adds sample data
+npm run start:dev
+
+# frontend, in a second terminal
+cd client
+npm install
+cp .env.example .env
+npm run dev
+```
+
+## Tests
+```bash
+cd api
+npm test           # unit tests
+npm run test:e2e   # end-to-end tests (database is faked)
+```
+
+## Screenshots
+_Add screenshots of the catalog, a book with reviews, space booking and an admin page._
 
 ## Schema Decisions
 
