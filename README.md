@@ -19,8 +19,10 @@ Learning needs books and a quiet place to study. The app makes both easier to fi
 NestJS (TypeScript), Prisma, PostgreSQL, React, Vite, Tailwind CSS, Jest
 
 ## Live URLs
-- Frontend: _add after deployment_
-- Backend: _add after deployment_
+- App: https://library-management-system-kappa-bice.vercel.app
+- API: https://library-management-system-k6ec.onrender.com (try `/books`)
+
+The API is on a free plan, so the first request after a quiet period can take about a minute.
 
 ## Setup
 You need Node 24.9 or newer (the tests require it) and a PostgreSQL database.
@@ -50,7 +52,17 @@ npm run test:e2e   # end-to-end tests (database is faked)
 ```
 
 ## Screenshots
-_Add screenshots of the catalog, a book with reviews, space booking and an admin page._
+### Catalog
+![Catalog](docs/screenshots/catalog.png)
+
+### Reviews and ratings
+![Book reviews](docs/screenshots/reviews.png)
+
+### Space booking
+![Space booking](docs/screenshots/booking.png)
+
+### Librarian page
+![Librarian page](docs/screenshots/admin.png)
 
 ## Schema Decisions
 

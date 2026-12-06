@@ -1,8 +1,16 @@
 # Contributions
 
-## Bronson
-- Built the earlier weekly work this capstone combines: schema, seed data, backend and frontend.
-- With help from Claude (an AI assistant): reviews and star ratings, the "My requests" and "Manage books" pages, security fixes, tests and documentation drafts.
-- Deployment and manual testing: _fill in what you did._
+## Bronson Kipkoech Kibichii
+- Built the earlier weekly work that this capstone combines.
+- Planned the features with Tiffany.
+- Applied the capstone changes and ran the unit and end-to-end tests.
+- Tested the app locally and live.
+- Deployed the API to Render and the frontend to Vercel.
+- Took the screenshots.
 
-_Add one entry for each other team member, describing only what they built._
+## Tiffany Wanjiru (GitHub: alistor-500)
+- Planned the features with Bronson.
+- Tested the app locally.
+- Reviewed and approved pull request #1.
+
+

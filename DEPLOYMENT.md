@@ -1,31 +1,36 @@
 # Deployment
 
-**Status: not deployed yet.** Update this file with what actually happens.
+Deployed on 6 December 2026.
 
-## Database
-Use your hosted PostgreSQL database and copy its connection string.
+- App (Vercel): https://library-management-system-kappa-bice.vercel.app
+- API (Render): https://library-management-system-k6ec.onrender.com
+- Database: hosted PostgreSQL
 
-## api/ (Render web service)
-- Root directory: `api`
-- Build command: `npm ci --include=dev && npx prisma generate && npm run build && npx prisma migrate deploy`
-- Start command: `npm run start:prod`
-- Environment variables: `NODE_VERSION=24`, `DATABASE_URL`, `JWT_SECRET` (long and random), `CORS_ORIGIN` (the frontend URL, no trailing slash)
-
-Seed only once, from your computer, with `SEED_LIBRARIAN_PASSWORD` and `SEED_PATRON_PASSWORD` set in `api/.env`. Seeding deletes existing data.
+## api/ (Render web service, free plan)
+1. Connected the GitHub repository, branch `main`, root directory `api`.
+2. Build command: `npm ci --include=dev && npx prisma generate && npm run build && npx prisma migrate deploy`
+3. Start command: `npm run start:prod`
+4. Environment variables: `NODE_VERSION`, `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN`
+5. Checked that `/books` returns the catalog.
 
 ## client/ (Vercel)
-- Root directory: `client`
-- Framework: Vite
-- Environment variable: `VITE_API_URL` = the backend URL, no trailing slash
-- `client/vercel.json` stops page refreshes from showing 404
+1. Imported the repository with root directory `client` and the Vite preset.
+2. Set `VITE_API_URL` to the Render address.
+3. `client/vercel.json` rewrites all paths so refreshing a page does not show 404.
 
-## Issues resolved before deployment
-- Anyone could register as a librarian. Registration now always creates a patron.
-- Anyone could create, edit or delete genres. These now need a librarian login.
-- Default starter tests failed because they did not supply dependencies. Replaced with real tests.
-- CORS allowed every website. It can now be limited with `CORS_ORIGIN`.
+## After deployment
+- Changed the passwords of the two sample accounts, because the seed defaults are public.
+- Confirmed that `librarian@library.com` is the only librarian account.
+- Set `CORS_ORIGIN` to the Vercel address.
+- Tested the live app.
 
-If the database already has accounts created before this fix, check that only real librarians have the `LIBRARIAN` role.
+## Issues and how they were resolved
+| Issue | Resolution |
+|---|---|
+| Anyone could register as a librarian | Registration now always creates a patron |
+| Anyone could change genres | Genre changes now need a librarian login |
+| Starter tests failed | Replaced with unit and end-to-end tests |
+| Sample passwords visible in the public repo | Changed on the live database |
 
-## Issues found during deployment
-_Add them here._
+## Known issue
+The Render log shows errors from `ObserveModule`, an optional monitoring tool from the starter code that is not fully configured. The deploy succeeds and the app works.
